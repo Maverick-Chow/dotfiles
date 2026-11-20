@@ -16,6 +16,7 @@ return {
         "clangd",
         "cmake",
         "ts_ls",
+        "solidity_ls_nomicfoundation",
       }
     },
     dependencies = {
@@ -45,6 +46,9 @@ return {
         capabilities = capabilities
       })
       lspconfig.ts_ls.setup({
+        capabilities = capabilities
+      })
+      lspconfig.solidity_ls_nomicfoundation.setup({
         capabilities = capabilities
       })
 

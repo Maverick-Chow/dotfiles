@@ -31,6 +31,7 @@ return {
           "latex",
           "yaml",
           "html",
+          "solidity",
         },
         incremental_selection = {
           enable = true,
