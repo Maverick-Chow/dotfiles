@@ -16,7 +16,7 @@ return {
         "clangd",
         "cmake",
         "ts_ls",
-        "solidity_ls_nomicfoundation",
+        "solidity_ls",
       }
     },
     dependencies = {
@@ -48,8 +48,12 @@ return {
       lspconfig.ts_ls.setup({
         capabilities = capabilities
       })
-      lspconfig.solidity_ls_nomicfoundation.setup({
-        capabilities = capabilities
+      -- vscode-solidity-server downloads solc into the cwd unless given a cache dir via init_options
+      local solc_cache = vim.fn.stdpath("cache") .. "/solidity"
+      vim.fn.mkdir(solc_cache, "p")
+      lspconfig.solidity_ls.setup({
+        capabilities = capabilities,
+        init_options = solc_cache,
       })
 
 
@@ -111,6 +115,23 @@ return {
   {
     "hrsh7th/cmp-nvim-lsp"
   },
+  -- Cmp buffer provides completion from words in open buffers
+  {
+    "hrsh7th/cmp-buffer"
+  },
+  -- LuaSnip is the snippet engine, friendly-snippets provides the snippet collection
+  {
+    "L3MON4D3/LuaSnip",
+    build = "make install_jsregexp",
+    dependencies = { "rafamadriz/friendly-snippets" },
+    config = function()
+      require("luasnip.loaders.from_vscode").lazy_load()
+    end
+  },
+  -- Cmp luasnip integrates nvim cmp with luasnip
+  {
+    "saadparwaiz1/cmp_luasnip"
+  },
   -- Nvim cmp enables auto completion in nvim
   {
     "hrsh7th/nvim-cmp",
@@ -118,6 +139,11 @@ return {
       local cmp = require 'cmp'
 
       cmp.setup({
+        snippet = {
+          expand = function(args)
+            require('luasnip').lsp_expand(args.body)
+          end,
+        },
         window = {
           completion = cmp.config.window.bordered(),
           documentation = cmp.config.window.bordered(),
@@ -133,6 +159,7 @@ return {
         }),
         sources = cmp.config.sources({
           { name = 'nvim_lsp' },
+          { name = 'luasnip' },
         }, {
           { name = 'buffer' },
         })
