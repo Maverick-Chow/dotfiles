@@ -16,6 +16,7 @@ return {
         "clangd",
         "cmake",
         "ts_ls",
+        "solidity_ls_nomicfoundation",
         "solidity_ls",
       }
     },
@@ -48,12 +49,30 @@ return {
       lspconfig.ts_ls.setup({
         capabilities = capabilities
       })
+      -- Solidity runs two servers: nomicfoundation for everything except completion,
+      -- vscode-solidity-server for completion only
+      lspconfig.solidity_ls_nomicfoundation.setup({
+        capabilities = capabilities,
+        on_init = function(client)
+          client.server_capabilities.completionProvider = nil
+        end,
+      })
       -- vscode-solidity-server downloads solc into the cwd unless given a cache dir via init_options
       local solc_cache = vim.fn.stdpath("cache") .. "/solidity"
       vim.fn.mkdir(solc_cache, "p")
       lspconfig.solidity_ls.setup({
         capabilities = capabilities,
         init_options = solc_cache,
+        on_init = function(client)
+          local caps = client.server_capabilities
+          caps.definitionProvider = nil
+          caps.referencesProvider = nil
+          caps.hoverProvider = nil
+          caps.documentSymbolProvider = nil
+          caps.workspaceSymbolProvider = nil
+        end,
+        -- drop its diagnostics so they don't duplicate nomicfoundation's
+        handlers = { ["textDocument/publishDiagnostics"] = function() end },
       })
 
 
