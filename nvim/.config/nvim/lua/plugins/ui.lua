@@ -21,8 +21,10 @@ return {
     end,
   },
   {
-    -- follow macOS appearance: rose pine moon (dark) / rose pine dawn (light)
+    -- follow macOS appearance: rose pine moon (dark) / rose pine dawn (light).
+    -- over ssh it would read the remote's theme, so only run it on the Mac
     "f-person/auto-dark-mode.nvim",
+    cond = vim.fn.has("mac") == 1 and not vim.g.minimal,
     lazy = false,
     opts = {
       set_dark_mode = function() set_theme("dark") end,
@@ -33,6 +35,7 @@ return {
   },
   {
     "j-hui/fidget.nvim",
+    cond = not vim.g.minimal,
     opts = {},
   },
   {
@@ -45,6 +48,7 @@ return {
   {
     "nvim-neo-tree/neo-tree.nvim",
     branch = "v3.x",
+    cond = not vim.g.minimal,
     dependencies = {
       "nvim-lua/plenary.nvim",
       "nvim-tree/nvim-web-devicons",
@@ -56,13 +60,12 @@ return {
   },
   {
     "folke/which-key.nvim",
+    cond = not vim.g.minimal,
     event = "VeryLazy",
     opts = {
       preset = "helix",
       spec = {
-        { "<leader>g", group = "Git" },   -- group
-        { "<leader>m", group = "Minimap" },
-        { "<leader>a", group = "Avante" },
+        { "<leader>g", group = "Git" },
         { "<leader>s", group = "Search and Find" },
         { "<leader>u", group = "Toggles" },
         { "<leader>w", group = "Window management" },
