@@ -2,20 +2,20 @@
 
 [[session]]
 name = "notes"
-path = "$OBSIDIAN_PATH" # set in .zshrc
+path = "$OBSIDIAN_PATH" # set in ~/.config/zsh/.zshenv
 startup_command = "nvim"
 
 [[session]]
 name = "files"
-path = "~" # set in .zshrc
+path = "~"
 startup_command = "spf"
 
 [[session]]
 name = "config"
-path = "~/dotfiles" # set in .zshrc
+path = "~/dotfiles"
 startup_command = "neofetch;ls"
 
 [[session]]
 name = "blank"
-path = "~" # set in .zshrc
+path = "~"
 startup_command = "neofetch;ls"

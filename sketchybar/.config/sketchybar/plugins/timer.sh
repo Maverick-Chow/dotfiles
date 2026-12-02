@@ -1,6 +1,6 @@
 #!/bin/bash
 TIMER_FILE="/tmp/sketchybar_timer"
-source "$HOME/.config/sketchybar/colors.sh"
+source "$CONFIG_DIR/colors.sh"
 
 if [ -f "/tmp/sketchybar_timer_paused" ]; then
   REMAINING=$(awk 'NR==1' /tmp/sketchybar_timer_paused)

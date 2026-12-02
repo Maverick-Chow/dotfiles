@@ -71,7 +71,7 @@ for sid in $(aerospace list-workspaces --all); do
       label.drawing=off \
       label.font="sketchybar-app-font:Regular:14.0" \
       click_script="aerospace workspace $sid" \
-      script="$CONFIG_DIR/plugins/aerospace.sh $sid"
+      script="$PLUGIN_DIR/aerospace.sh $sid"
 done
 
 ##### Left Items #####
@@ -125,7 +125,7 @@ sketchybar --add item clock right \
   #   script="$PLUGIN_DIR/media.sh" \
   # --subscribe media media_change \
   --add item timer right \
-  --set timer script="~/.config/sketchybar/plugins/timer.sh" \
+  --set timer script="$PLUGIN_DIR/timer.sh" \
     update_freq=1 \
     drawing=off \
   # --add item things_todo right \

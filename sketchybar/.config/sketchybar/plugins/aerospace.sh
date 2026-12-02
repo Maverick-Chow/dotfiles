@@ -1,8 +1,5 @@
 #!/usr/bin/env bash
 
-# make sure it's executable with:
-# chmod +x ~/.config/sketchybar/plugins/aerospace.sh
-
 source "$CONFIG_DIR/plugins/icon_map.sh"
 source "$CONFIG_DIR/colors.sh"
 
