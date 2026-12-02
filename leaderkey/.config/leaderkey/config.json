@@ -71,7 +71,7 @@
         {
           "actions" : [
             {
-              "key" : "a",
+              "key" : "h",
               "type" : "application",
               "value" : "/Applications/WhatsApp.app"
             },
@@ -141,6 +141,11 @@
           "key" : "h",
           "type" : "application",
           "value" : "/Users/maverickchow/Applications/Herdr.app"
+        },
+        {
+          "key" : "r",
+          "type" : "application",
+          "value" : "/Applications/Rex.app"
         }
       ],
       "key" : "o",
@@ -165,6 +170,11 @@
           "label" : "Clipboard",
           "type" : "url",
           "value" : "raycast://extensions/raycast/clipboard-history/clipboard-history"
+        },
+        {
+          "key" : "w",
+          "type" : "url",
+          "value" : "raycast://extensions/tonka3000/weather/index"
         }
       ],
       "iconPath" : "/Applications/Raycast.app",
