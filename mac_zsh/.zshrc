@@ -118,3 +118,9 @@ fi
 alias pandoc-default='pandoc --defaults=$HOME/.config/pandoc/defaults.yaml'
 
 export PATH="$HOME/.local/bin:$PATH"
+
+# Rust (brew's rustup is keg-only, so add its proxies and cargo-installed tools)
+export PATH="/opt/homebrew/opt/rustup/bin:$HOME/.cargo/bin:$PATH"
+
+# Foundry
+export PATH="$PATH:/Users/maverickchow/.config/.foundry/bin"
