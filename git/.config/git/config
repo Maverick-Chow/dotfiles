@@ -1,0 +1,13 @@
+[user]
+	name = Maverick-Chow
+	email = chowshmaverick@gmail.com
+
+# Imperial repos commit as my college identity
+[includeIf "gitdir:~/Desktop/002_Education/00_IC/**"]
+	path = ~/.config/git/imperial
+
+[filter "lfs"]
+	clean = git-lfs clean -- %f
+	smudge = git-lfs smudge -- %f
+	process = git-lfs filter-process
+	required = true
