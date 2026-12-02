@@ -48,7 +48,7 @@ on-focused-monitor-changed = ['move-mouse monitor-lazy-center']
 
 
 exec-on-workspace-change = ['/bin/bash', '-lc',
-  'sketchybar --trigger aerospace_workspace_change FOCUSED_WORKSPACE=$AEROSPACE_FOCUSED_WORKSPACE'
+  'sketchybar --trigger aerospace_workspace_change FOCUSED_WORKSPACE=$AEROSPACE_FOCUSED_WORKSPACE; /opt/homebrew/bin/hs -c "spoon.AeroHUD:show(\"$AEROSPACE_FOCUSED_WORKSPACE\", \"$AEROSPACE_PREV_WORKSPACE\")"'
 ]
 
 # Gaps between windows (inner-*) and between monitor edges (outer-*).
@@ -63,7 +63,8 @@ inner.horizontal = 10
 inner.vertical =   10
 outer.left =       10
 outer.bottom =     10
-outer.top = [{ monitor."built-in" = 14 }, 50]
+outer.top =        10
+# outer.top = [{ monitor."built-in" = 14 }, 50]
 outer.right =      10
 
 
@@ -120,16 +121,16 @@ alt-f = 'workspace 4'
 alt-g = 'workspace 5'
 
 # See: https://nikitabobko.github.io/AeroSpace/commands#move-node-to-workspace
-alt-shift-a = 'move-node-to-workspace 1'
-alt-shift-s = 'move-node-to-workspace 2'
-alt-shift-d = 'move-node-to-workspace 3'
-alt-shift-f = 'move-node-to-workspace 4'
-alt-shift-g = 'move-node-to-workspace 5'
+alt-shift-a = "exec-and-forget /opt/homebrew/bin/hs -c 'spoon.AeroHUD:moveWindow(\"1\")' || /opt/homebrew/bin/aerospace move-node-to-workspace 1"
+alt-shift-s = "exec-and-forget /opt/homebrew/bin/hs -c 'spoon.AeroHUD:moveWindow(\"2\")' || /opt/homebrew/bin/aerospace move-node-to-workspace 2"
+alt-shift-d = "exec-and-forget /opt/homebrew/bin/hs -c 'spoon.AeroHUD:moveWindow(\"3\")' || /opt/homebrew/bin/aerospace move-node-to-workspace 3"
+alt-shift-f = "exec-and-forget /opt/homebrew/bin/hs -c 'spoon.AeroHUD:moveWindow(\"4\")' || /opt/homebrew/bin/aerospace move-node-to-workspace 4"
+alt-shift-g = "exec-and-forget /opt/homebrew/bin/hs -c 'spoon.AeroHUD:moveWindow(\"5\")' || /opt/homebrew/bin/aerospace move-node-to-workspace 5"
 
 # See: https://nikitabobko.github.io/AeroSpace/commands#workspace-back-and-forth
 alt-tab = 'workspace-back-and-forth'
 # See: https://nikitabobko.github.io/AeroSpace/commands#move-workspace-to-monitor
-alt-shift-tab = 'move-workspace-to-monitor --wrap-around next'
+alt-shift-tab = "exec-and-forget /opt/homebrew/bin/hs -c 'spoon.AeroHUD:moveWorkspace(\"--wrap-around next\")' || /opt/homebrew/bin/aerospace move-workspace-to-monitor --wrap-around next"
 
 # See: https://nikitabobko.github.io/AeroSpace/commands#mode
 alt-shift-semicolon = 'mode service'
