@@ -1,0 +1,12 @@
+{
+  "trustedcasks": [
+    "nikitabobko/tap/aerospace",
+    "wontaeyang/hrm/hrm"
+  ],
+  "trustedformulae": [
+    "feilxkratz/formulae/sketchybar"
+  ],
+  "trustedtaps": [
+    "felixkratz/formulae"
+  ]
+}
