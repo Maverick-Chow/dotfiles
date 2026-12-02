@@ -10,7 +10,8 @@ if in_herdr then
 end
 
 -- inside Rex (and not tmux), Rex passes ctrl-hjkl to nvim; at nvim's edge, hand focus back to Rex
-local in_rex = vim.env.REX_SESSION ~= nil and vim.env.TMUX == nil
+-- (Rex panes export REX_BLOCK; older Rex versions exported REX_SESSION instead)
+local in_rex = (vim.env.REX_BLOCK ~= nil or vim.env.REX_SESSION ~= nil) and vim.env.TMUX == nil
 
 if in_rex then
   local function nav(wincmd, dir)

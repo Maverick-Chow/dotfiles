@@ -84,6 +84,14 @@ return {
       vim.env.SNACKS_GHOSTTY = "1"
       vim.env.SNACKS_SSH = "1"
     end
+    -- snacks doesn't know Rex, so it assumes no unicode placeholders and falls back to
+    -- hover-only floats; Rex speaks kitty graphics, so allow inline rendering
+    table.insert(require("snacks.image.terminal").envs(), {
+      name = "rex",
+      env = { TERM_PROGRAM = "rex" },
+      supported = true,
+      placeholders = true,
+    })
     require("snacks").setup(opts)
     -- herdr-app reports the terminal size in cells but 0x0 pixels, which leaves snacks.image
     -- with 0px cells (images get divided by zero); fall back to snacks' default 9x18 cells

@@ -31,6 +31,8 @@ return {
           "latex",
           "yaml",
           "html",
+          "rust",
+          "toml",
           "solidity",
         },
         incremental_selection = {

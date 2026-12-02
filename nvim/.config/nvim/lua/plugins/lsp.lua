@@ -74,6 +74,16 @@ return {
         -- drop its diagnostics so they don't duplicate nomicfoundation's
         handlers = { ["textDocument/publishDiagnostics"] = function() end },
       })
+      -- rust-analyzer comes from rustup (`rustup component add rust-analyzer`), not Mason,
+      -- so it always matches the installed toolchain
+      lspconfig.rust_analyzer.setup({
+        capabilities = capabilities,
+        settings = {
+          ["rust-analyzer"] = {
+            check = { command = "clippy" }, -- run clippy lints on save
+          },
+        },
+      })
 
 
       -- Global mappings.
@@ -127,6 +137,7 @@ return {
         },
         float = true,
         severity_sort = true,
+        update_in_insert = true, -- refresh while typing instead of batching updates until InsertLeave
       })
     end
   },
@@ -137,6 +148,10 @@ return {
   -- Cmp buffer provides completion from words in open buffers
   {
     "hrsh7th/cmp-buffer"
+  },
+  -- Cmp calc completes the result of maths expressions (e.g. 2^(8+32))
+  {
+    "hrsh7th/cmp-calc"
   },
   -- LuaSnip is the snippet engine, friendly-snippets provides the snippet collection
   {
@@ -179,6 +194,7 @@ return {
         sources = cmp.config.sources({
           { name = 'nvim_lsp' },
           { name = 'luasnip' },
+          { name = 'calc' },
         }, {
           { name = 'buffer' },
         })
